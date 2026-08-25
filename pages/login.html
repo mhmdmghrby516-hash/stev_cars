@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول</title>
+    <link rel="stylesheet" href="/style/login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+        <h2>تسجيل الدخول</h2>
+        <form action="/check" method="post">
+            <label for="loginUsername">اسم المستخدم:</label>
+            <input id="loginUsername" type="text" name="user_name" required autocomplete="username">
+            <label for="loginPassword">كلمة المرور:</label>
+            <div class="password-field">
+                <input id="loginPassword" type="password" name="password" required autocomplete="current-password">
+                <button class="password-toggle" type="button" data-password-toggle aria-label="إظهار كلمة المرور" aria-controls="loginPassword" aria-pressed="false"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
+            </div>
+            <button type="submit">دخول</button>
+            <p style="margin-top:12px;"><a href="/forgot-password" style="color:#555; font-size:13px;">نسيت كلمة المرور؟</a></p>
+            <p>ليس لديك حساب؟ <a href="/register">إنشاء حساب</a></p>
+        </form>
+    </div>
+    <script src="/js/password-toggle.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تفاصيل الحساب | 2FE × ABD Motors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../style/inter-style.css">
+</head>
+<body>
+  <main class="profile-page">
+    <a class="profile-back" href="/car_showroom.html"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> العودة إلى المعرض</a>
+    <section class="profile-card" aria-labelledby="profileTitle">
+      <div class="profile-avatar"><i class="fa-solid fa-user" aria-hidden="true"></i></div>
+      <p class="eyebrow">MY ACCOUNT</p>
+      <h1 id="profileTitle">تفاصيل الحساب</h1>
+      <dl class="profile-details">
+        <div><dt>اسم المستخدم</dt><dd id="profileName">—</dd></div>
+        <div><dt>البريد الإلكتروني</dt><dd id="profileEmail">—</dd></div>
+        <div><dt>نوع الحساب</dt><dd id="profileRole">—</dd></div>
+      </dl>
+      <form method="POST" action="/logout"><button class="button button-primary" type="submit"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> تسجيل الخروج</button></form>
+    </section>
+  </main>
+  <script>
+    (async () => {
+      try {
+        const response = await fetch('/api/me', { headers: { Accept: 'application/json' } });
+        if (!response.ok) return location.replace('/login');
+        const { user } = await response.json();
+        document.querySelector('#profileName').textContent = user.user_name || '—';
+        document.querySelector('#profileEmail').textContent = user.email || 'غير مضاف';
+        document.querySelector('#profileRole').textContent = user.role?.toLowerCase() === 'admin' ? 'مدير' : 'مستخدم';
+      } catch (_) { location.replace('/login'); }
+    })();
+  </script>
+</body>
+</html>

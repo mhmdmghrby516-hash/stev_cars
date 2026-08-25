@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تفاصيل السيارة | 2FE × ABD Motors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../style/inter-style.css">
+  <link rel="stylesheet" href="../style/car_details.css">
+</head>
+<body class="details-page">
+  <a class="skip-link" href="#detailsMain">تجاوز إلى المحتوى</a>
+
+  <!-- Details pages reuse the global header and global main.js behavior. -->
+  <header class="site-header">
+    <div class="header-glass container">
+      <a class="logo" href="car_showroom.html" aria-label="2FE × ABD Motors - الرئيسية"><img src="../images/logo/com_logo.jpg" alt="" width="52" height="52"><span>2FE <b>×</b> ABD</span></a>
+      <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي">
+        <a href="car_showroom.html#hero">الرئيسية</a><a href="car_showroom.html#economy">المعرض</a><a href="car_showroom.html#about">من نحن</a><a href="car_showroom.html#contact">تواصل معنا</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="تفعيل الوضع الداكن" aria-pressed="false"><i class="fa-regular fa-moon"></i></button>
+        <a class="login-button" href="/login" id="authButton">تسجيل الدخول</a>
+        <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-controls="mainNav" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="detailsMain">
+    <section class="details-hero section-tone-a">
+      <div class="container">
+        <p class="details-status" id="detailsStatus" role="status">جارٍ تحميل تفاصيل السيارة…</p>
+        <div class="car-details-layout" id="carDetailsContent" hidden>
+          <div class="gallery-panel scroll-reveal">
+            <div class="main-image-frame"><img id="mainCarImage" src="" alt="" fetchpriority="high"></div>
+            <div class="thumbnail-list" id="thumbnailContainer" role="list" aria-label="صور السيارة"></div>
+          </div>
+          <div class="information-panel scroll-reveal">
+            <p class="eyebrow" id="carCategory">CATEGORY</p>
+            <h1><span id="carName">Car</span> <em id="carModel">Model</em></h1>
+            <div class="price-row"><span>السعر</span><strong id="carPrice">—</strong></div>
+            <h2>المواصفات</h2>
+            <dl class="specification-grid">
+              <div><dt>السنة</dt><dd id="carYear">—</dd></div><div><dt>المحرك</dt><dd id="carEngine">—</dd></div><div><dt>ناقل الحركة</dt><dd id="carGearbox">—</dd></div><div><dt>اللون</dt><dd id="carColor">—</dd></div><div><dt>الركاب</dt><dd id="carPassengers">—</dd></div><div><dt>الوقود</dt><dd id="carFuel">—</dd></div>
+            </dl>
+            <div class="description"><h2>الوصف</h2><p id="carDescription">—</p></div>
+            <a class="button button-primary contact-action" href="tel:+966500000000"><i class="fa-solid fa-phone"></i> اتصل بنا</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three recommendations are visible at once; arrows reveal the remaining cars. -->
+    <section class="related-section section-tone-b" aria-labelledby="relatedTitle">
+      <div class="container">
+        <header class="section-heading scroll-reveal"><div><p class="eyebrow">YOU MAY ALSO LIKE / 06</p><h2 id="relatedTitle">قد يعجبك أيضاً</h2></div><p>ست سيارات منتقاة من مجموعتنا.</p></header>
+        <div class="related-carousel" aria-roledescription="carousel" aria-label="سيارات مقترحة">
+          <button class="carousel-arrow carousel-prev" id="relatedPrev" type="button" aria-label="عرض السيارات السابقة"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+          <div class="related-grid" id="relatedCars" aria-live="polite"><p class="loading-state">جارٍ تحميل السيارات المقترحة…</p></div>
+          <button class="carousel-arrow carousel-next" id="relatedNext" type="button" aria-label="عرض المزيد من السيارات"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main"><div class="footer-brand"><img src="../images/logo/com_logo.jpg" alt="" loading="lazy"><div><strong>2FE × ABD Motors</strong><p>اختيارات استثنائية. تجربة بلا تعقيد.</p></div></div><div class="footer-links"><h2>روابط سريعة</h2><a href="car_showroom.html"><span class="hover-arrow" aria-hidden="true">←</span>الرئيسية</a><a href="car_showroom.html#economy"><span class="hover-arrow" aria-hidden="true">←</span>المعرض</a><a href="car_showroom.html#about"><span class="hover-arrow" aria-hidden="true">←</span>من نحن</a><a href="car_showroom.html#contact"><span class="hover-arrow" aria-hidden="true">←</span>تواصل معنا</a></div><div class="footer-social"><h2>تابعنا</h2><div><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a></div></div></div>
+    <div class="footer-divider"></div><p class="copyright">© 2026 2FE × ABD Motors. جميع الحقوق محفوظة.</p>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+  <script src="../js/car-details.js" defer></script>
+</body>
+</html>

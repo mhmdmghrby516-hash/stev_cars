@@ -1,0 +1,48 @@
+/* ================================================================
+   car_details.css
+   Page-specific detail gallery and responsive related-car carousel.
+   ================================================================ */
+.details-page { background: var(--bg-a); }
+.details-hero { padding: 9rem 0 6rem; min-height: 760px; }
+.details-status { padding: 2rem; color: var(--muted); text-align: center; }
+.details-status.is-error { color: #c43d3d; }
+.car-details-layout { display: grid; grid-template-columns: 1.12fr .88fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.gallery-panel { min-width: 0; }
+.main-image-frame { height: clamp(390px, 52vw, 680px); overflow: hidden; background: var(--bg-b); border: 1px solid var(--line); border-radius: 1.8rem; }
+.main-image-frame img { width: 100%; height: 100%; object-fit: cover; transition: opacity .2s; }
+.thumbnail-list { display: flex; gap: .75rem; padding-block: 1rem; overflow-x: auto; }
+.thumbnail-button { width: 96px; height: 72px; flex: 0 0 auto; padding: 0; overflow: hidden; background: var(--surface); border: 2px solid transparent; border-radius: .8rem; opacity: .66; }
+.thumbnail-button img { width: 100%; height: 100%; object-fit: cover; }
+.thumbnail-button:hover, .thumbnail-button.is-active { border-color: var(--text); opacity: 1; }
+.information-panel { position: sticky; top: 7.5rem; padding-block: 1rem; }
+.information-panel h1 { font-size: clamp(2.8rem, 5vw, 5.6rem); line-height: .98; letter-spacing: -.045em; }
+.information-panel h1 span, .information-panel h1 em { display: block; }
+.information-panel h1 em { color: transparent; font-style: normal; -webkit-text-stroke: 1.25px var(--text); }
+.information-panel > h2, .description h2 { margin-block: 2rem 1rem; font-size: 1rem; }
+.price-row { margin-block: 2rem; padding-block: 1.15rem; display: flex; justify-content: space-between; align-items: center; border-block: 1px solid var(--line); }
+.price-row span { color: var(--muted); }
+.price-row strong { font-size: 1.8rem; }
+.specification-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+.specification-grid div { padding: 1rem; background: var(--bg-b); border: 1px solid var(--line); border-radius: .9rem; }
+.specification-grid dt { color: var(--muted); font-size: .76rem; }
+.specification-grid dd { margin-top: .2rem; font-weight: 800; }
+.description p { color: var(--muted); }
+.contact-action { width: 100%; margin-top: 2rem; gap: .6rem; }
+.related-section { padding: clamp(5rem, 8vw, 8rem) 0; }
+.related-carousel { position: relative; padding-inline: 3.75rem; }
+.related-grid { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2.7rem) / 3); gap: 1.35rem; overflow: hidden; scroll-behavior: smooth; scroll-snap-type: inline mandatory; }
+.related-grid > * { scroll-snap-align: start; }
+.carousel-arrow { position: absolute; z-index: 3; top: 50%; width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--accent); color: var(--inverse); box-shadow: var(--shadow); transform: translateY(-50%); transition: transform .2s, opacity .2s, background .2s; }
+.carousel-arrow:hover:not(:disabled) { transform: translateY(-50%) scale(1.08); }
+.carousel-arrow:disabled { opacity: .3; cursor: not-allowed; }
+.carousel-prev { inset-inline-start: 0; }
+.carousel-next { inset-inline-end: 0; }
+.related-card { position: relative; min-height: 330px; overflow: hidden; border-radius: 1.35rem; background: #111; color: #fff; box-shadow: 0 8px 28px rgba(0,0,0,.1); }
+.related-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.related-card-content { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: end; padding: 1.25rem; background: linear-gradient(transparent 30%, rgba(0,0,0,.9)); }
+.related-card-content p { color: #ccc; }
+.related-card-content strong { margin-top: .45rem; font-size: 1.12rem; }
+.related-card:hover img { transform: scale(1.06); }
+.related-card:hover h3 { text-decoration: underline 2px; text-underline-offset: 5px; }
+@media (max-width: 1000px) { .car-details-layout { grid-template-columns: 1fr; } .information-panel { position: static; } .related-grid { grid-auto-columns: calc((100% - 1.35rem) / 2); } }
+@media (max-width: 600px) { .details-hero { padding-top: 7.5rem; } .specification-grid { grid-template-columns: 1fr; } .related-carousel { padding-inline: 2.7rem; } .related-grid { grid-auto-columns: 100%; } .carousel-arrow { width: 38px; height: 38px; } .related-card { min-height: 360px; } }
