@@ -162,16 +162,39 @@
         const category = section.dataset.category.toLowerCase();
         const grid = section.querySelector("[data-car-grid]");
         const matchingCars = cars.filter((car) => car.category.toLowerCase() === category);
-        grid.replaceChildren();
         if (!matchingCars.length) {
           grid.innerHTML = '<p class="empty-state">لا توجد سيارات متاحة في هذه الفئة حالياً.</p>';
           return;
         }
-        matchingCars.forEach((car, index) => {
-          const card = createCarCard(car);
-          card.style.setProperty("--reveal-delay", `${(index % 3) * 100}ms`);
-          grid.append(card);
-        });
+
+        let expanded = false;
+        const renderCars = () => {
+          grid.replaceChildren();
+          const visibleCars = expanded ? matchingCars : matchingCars.slice(0, 3);
+          visibleCars.forEach((car, index) => {
+            const card = createCarCard(car);
+            card.style.setProperty("--reveal-delay", `${(index % 3) * 100}ms`);
+            grid.append(card);
+          });
+        };
+
+        section.querySelector(".cars-more-button")?.remove();
+        if (matchingCars.length > 3) {
+          const moreButton = document.createElement("button");
+          moreButton.type = "button";
+          moreButton.className = "button cars-more-button";
+          moreButton.setAttribute("aria-expanded", "false");
+          moreButton.addEventListener("click", () => {
+            expanded = !expanded;
+            renderCars();
+            moreButton.textContent = expanded ? "عرض أقل" : `عرض المزيد (${matchingCars.length - 3})`;
+            moreButton.setAttribute("aria-expanded", String(expanded));
+            if (!expanded) section.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+          moreButton.textContent = `عرض المزيد (${matchingCars.length - 3})`;
+          grid.insertAdjacentElement("afterend", moreButton);
+        }
+        renderCars();
       });
     } catch (error) {
       console.error("Could not load showroom cars:", error);
