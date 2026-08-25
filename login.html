@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول</title>
+    <link rel="stylesheet" href="/style/login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+        <h2>تسجيل الدخول</h2>
+        <form action="/check" method="post">
+            <label>اسم المستخدم:</label>
+            <input type="text" name="user_name" required>
+            <label>كلمة المرور:</label>
+            <input type="password" name="password" required>
+            <button type="submit">دخول</button>
+            <p style="margin-top:12px;"><a href="/forgot-password" style="color:#555; font-size:13px;">نسيت كلمة المرور؟</a></p>
+            <p>ليس لديك حساب؟ <a href="/register">إنشاء حساب</a></p>
+        </form>
+    </div>
+
+
+
+</body>
+
+</html>

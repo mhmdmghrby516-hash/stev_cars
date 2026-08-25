@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="2FE × ABD Motors — a premium car showroom.">
+  <title>2FE × ABD Motors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../style/inter-style.css">
+</head>
+<body>
+  <!-- The skip link is visible to keyboard users. -->
+  <a class="skip-link" href="#mainContent">تجاوز إلى المحتوى</a>
+
+  <!-- Shared glass navigation. RTL grid keeps the logo right and actions left. -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-glass container">
+      <a class="logo" href="car_showroom.html" aria-label="2FE × ABD Motors - الرئيسية">
+        <img src="../images/logo/com_logo.jpg" alt="" width="52" height="52">
+        <span>2FE <b>×</b> ABD</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي">
+        <a href="#hero">الرئيسية</a>
+        <div class="dropdown" id="showroomDropdown">
+          <button class="dropdown-toggle nav-link" id="showroomToggle" type="button" aria-expanded="false" aria-controls="showroomMenu">
+            المعرض <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="dropdown-menu" id="showroomMenu" role="menu">
+            <a href="#sport" role="menuitem">رياضية</a>
+            <a href="#economy" role="menuitem">اقتصادية</a>
+            <a href="#luxury" role="menuitem">فاخرة</a>
+            <a href="#suv" role="menuitem">SUV</a>
+          </div>
+        </div>
+        <a href="#about">من نحن</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="تفعيل الوضع الداكن" aria-pressed="false">
+          <i class="fa-regular fa-moon" aria-hidden="true"></i>
+        </button>
+        <a class="login-button" href="/login" id="authButton">تسجيل الدخول</a>
+        <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-controls="mainNav" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <!-- The muted looping video is decorative and fills the hero background. -->
+    <section class="hero section-tone-a" id="hero">
+      <video class="hero-background-video" autoplay muted loop playsinline preload="metadata" poster="../images/porsche-pic.jpg" aria-hidden="true">
+        <source src="../videos/showroom-hero.mp4" type="video/mp4">
+      </video>
+      <div class="hero-video-overlay" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">2FE × ABD MOTORS</p>
+          <h1>السيارة التي تشبهك.<br><em>بلا تنازلات.</em></h1>
+          <p class="hero-lead">تشكيلة منتقاة من السيارات الاقتصادية والرياضية والفاخرة وسيارات SUV، مع تجربة شراء واضحة وراقية.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#economy">استكشف السيارات</a>
+            <a class="text-link" href="#contact">احجز تجربة قيادة <span>←</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category containers are populated from GET /api/cars. -->
+    <section class="car-category section-tone-b" id="economy" data-category="Economy">
+      <div class="container"><header class="section-heading scroll-reveal"><div><p class="eyebrow">ECONOMY / 01</p><h2>اقتصادية، ذكية، يومية.</h2></div><p>كفاءة عالية وراحة لا تتنازل عن الأناقة.</p></header><div class="cars-grid" data-car-grid><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div></div>
+    </section>
+    <section class="car-category section-tone-a" id="sport" data-category="Sport">
+      <div class="container"><header class="section-heading scroll-reveal"><div><p class="eyebrow">SPORT / 02</p><h2>أداء يسبق التوقعات.</h2></div><p>هندسة دقيقة وتصاميم صنعت لعشاق الطريق.</p></header><div class="cars-grid" data-car-grid><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div></div>
+    </section>
+    <section class="car-category section-tone-b" id="luxury" data-category="Luxury">
+      <div class="container"><header class="section-heading scroll-reveal"><div><p class="eyebrow">LUXURY / 03</p><h2>الفخامة في أدق تفاصيلها.</h2></div><p>مقصورات استثنائية وحضور لا يمكن تجاهله.</p></header><div class="cars-grid" data-car-grid><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div></div>
+    </section>
+    <section class="car-category section-tone-a" id="suv" data-category="SUV">
+      <div class="container"><header class="section-heading scroll-reveal"><div><p class="eyebrow">SUV / 04</p><h2>مساحة للمغامرة.</h2></div><p>قوة وثبات ومرونة لكل رحلة.</p></header><div class="cars-grid" data-car-grid><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div></div>
+    </section>
+
+    <section class="about section-tone-b" id="about">
+      <div class="container about-grid">
+        <div class="about-image scroll-reveal"><img src="../images/equipment-car-pic.jpg" alt="تجهيز وفحص سيارة في المعرض" loading="lazy"></div>
+        <div class="about-copy scroll-reveal"><p class="eyebrow">من نحن / SINCE 2020</p><h2>لسنا مجرد معرض سيارات.</h2><p>نحن شريكك في اختيار سيارة تعبّر عن أسلوبك. نفحص كل سيارة بعناية، ونقدّم معلومات شفافة وخدمة تستمر بعد التسليم.</p><div class="stats"><div><strong>+500</strong><span>سيارة مباعة</span></div><div><strong>+200</strong><span>عميل سعيد</span></div><div><strong>+10</strong><span>علامات عالمية</span></div></div></div>
+      </div>
+    </section>
+
+    <section class="contact section-tone-a" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy scroll-reveal"><p class="eyebrow">تواصل معنا / 05</p><h2>لنجد سيارتك القادمة.</h2><p>فريقنا جاهز للإجابة عن استفساراتك وترتيب تجربة قيادة.</p><ul class="contact-list"><li><i class="fa-solid fa-phone"></i><a href="tel:+966500000000" dir="ltr">+966 50 000 0000</a></li><li><i class="fa-regular fa-envelope"></i><a href="mailto:info@2fe-abd.com">info@2fe-abd.com</a></li><li><i class="fa-solid fa-location-dot"></i><span>الرياض، المملكة العربية السعودية</span></li></ul></div>
+        <form class="contact-form scroll-reveal" id="contactForm">
+          <label for="contactName">الاسم الكامل</label><input id="contactName" name="name" required autocomplete="name">
+          <label for="contactEmail">البريد الإلكتروني</label><input id="contactEmail" name="email" type="email" required autocomplete="email">
+          <label for="contactMessage">الرسالة</label><textarea id="contactMessage" name="message" rows="5" required></textarea>
+          <button class="button button-primary" type="submit">إرسال الرسالة</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand"><img src="../images/logo/com_logo.jpg" alt="" loading="lazy"><div><strong>2FE × ABD Motors</strong><p>اختيارات استثنائية. تجربة بلا تعقيد.</p></div></div>
+      <div class="footer-links"><h2>روابط سريعة</h2><a href="#hero">الرئيسية</a><a href="#economy">المعرض</a><a href="#about">من نحن</a><a href="#contact">تواصل معنا</a></div>
+      <div class="footer-social"><h2>تابعنا</h2><div><a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a><a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a><a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a></div></div>
+    </div>
+    <div class="footer-divider"></div>
+    <p class="copyright">© 2026 2FE × ABD Motors. جميع الحقوق محفوظة.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    (async () => {
+      try {
+        const res = await fetch("/api/me");
+        if (!res.ok) return;
+        const { user } = await res.json();
+        const btn = document.getElementById("authButton");
+        if (!btn) return;
+        btn.innerHTML = '<i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> تسجيل خروج';
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          const form = document.createElement("form");
+          form.method = "POST";
+          form.action = "/logout";
+          document.body.appendChild(form);
+          form.submit();
+        });
+      } catch (_) {}
+    })();
+  </script>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="العودة للأعلى">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
